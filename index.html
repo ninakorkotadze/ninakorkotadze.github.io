@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nina Korkotadze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Didact+Gothic&display=swap">
+<style>
+/* VOICE: calm, warm, professional
+   IDEA: a photocopied zine with one page per section, turned from the top menu
+   PICTURE: dusk-gradient portrait panel with grain; a black cat on the contact page
+   COLOUR and TYPE: Shikoku #2E2930 ink, Toki Nezu #E4D2D8 paper, lavender #A7A8C9; Syncopate + Didact Gothic
+   LAYOUT: fixed header, one full-screen view at a time: home, about, experience, skills, contact */
+:root{color-scheme:light;--ink:#2E2930;--paper:#E4D2D8;--light:#F3ECEE;--lav:#A7A8C9;--mut:#5E5260;--soft:#D9CCD2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:17px/1.6 'Didact Gothic',system-ui,sans-serif;overflow-x:clip}
+body.dark{background-color:var(--ink);color:var(--light);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px)}
+h1,h2{font-family:'Syncopate',sans-serif;font-weight:700;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--lav);outline-offset:4px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+.grain{position:fixed;inset:0;width:100%;height:100%;opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:0}
+body.dark .grain{opacity:.16}
+.tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="dark">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<style>
+header{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-block:24px}
+.logo{font-family:'Syncopate',sans-serif;font-weight:700;font-size:15px;text-decoration:none;padding:10px 0}
+header nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+header nav a{text-decoration:none;padding:10px 0;font-size:13px;letter-spacing:.2em;border-bottom:1px solid transparent}
+header nav a:hover{color:var(--lav)}
+header nav a[aria-current=page]{border-bottom-color:currentColor}
+main{position:relative;z-index:1;flex:1;display:flex}
+.view{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(32px,6vw,72px);animation:in .35s ease-out}
+.view[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;font-size:13px;letter-spacing:.2em;text-decoration:none;border:1px solid currentColor}
+.btn.solid{background:var(--light);color:var(--ink);border-color:var(--light)}
+.btn:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
+.title{font-size:clamp(34px,5.4vw,72px);margin-bottom:clamp(28px,4vw,48px)}
+</style>
+<header class="wrap">
+<a class="logo" href="#home">NK</a>
+<nav aria-label="Pages"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a></nav>
+</header>
+<main>
+
+<style>
+.home{flex-direction:row;flex-wrap:wrap;gap:40px;align-items:center}
+.portrait{flex:1 1 300px;aspect-ratio:3/4;max-height:min(560px,64vh);position:relative;overflow:hidden;background:linear-gradient(180deg,#A7A8C9 0%,#E4D2D8 56%,#2E2930 100%);display:flex;align-items:flex-end;padding:24px}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:multiply}
+.portrait span{font-family:'Syncopate',sans-serif;font-weight:700;font-size:clamp(72px,10vw,136px);line-height:.8;color:var(--ink);position:relative;text-shadow:8px 0 6px rgba(46,41,48,.55),-16px 0 12px rgba(46,41,48,.35),30px 0 20px rgba(46,41,48,.25),-40px 2px 28px rgba(46,41,48,.15);filter:blur(.8px)}
+.intro{flex:999 1 460px;display:flex;flex-direction:column;gap:24px}
+.intro .tag{color:var(--lav)}
+.intro h1{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.02em}
+.intro p{margin:0;max-width:30em;font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+</style>
+<section id="home" class="view wrap home" aria-label="Home">
+<div class="portrait" role="img" aria-label="Portrait panel with Nina's initials"><svg aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg><span>NK</span></div>
+<div class="intro">
+<span class="tag">Customer Success Manager · Open to remote</span>
+<h1>Nina<br>Korkotadze</h1>
+<p>I work as a Customer Success Manager. I love building relationships with customers and helping them reach results that truly matter to them.</p>
+<div class="btns"><a class="btn solid" href="#about">ABOUT ME</a><a class="btn" href="#contact">CONTACT</a></div>
+</div>
+</section>
+
+<style>
+.bio{display:flex;flex-wrap:wrap;gap:24px 56px}
+.bio .text{flex:2 1 460px;display:flex;flex-direction:column;gap:18px}
+.bio p{margin:0}
+.bio .lead{font-size:clamp(20px,2.2vw,26px);line-height:1.45}
+.facts{flex:1 1 260px;display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--ink);padding-top:20px;margin:0}
+.facts dt{font-size:13px;letter-spacing:.2em;color:var(--mut)}
+.facts dd{margin:4px 0 0}
+</style>
+<section id="about" class="view wrap" aria-label="About" hidden>
+<h2 class="title">About</h2>
+<div class="bio">
+<div class="text">
+<p class="lead">I'm a Customer Success Manager with experience across tech and retail, focused on churn prevention, renewals, upsell and account health.</p>
+<p>I keep partners close through steady follow-ups and regular business reviews, and I share what customers tell me with product and operations teams. I'm skilled in escalation management, NPS and CSAT tracking, and onboarding new team members.</p>
+<p>Before tech, I worked in retail at ZARA, where I learned how much personal service builds long-term trust.</p>
+</div>
+<dl class="facts">
+<div><dt>EDUCATION</dt><dd>B.A. in International Relations, Ilia State University</dd></div>
+<div><dt>LANGUAGES</dt><dd>Georgian, English</dd></div>
+<div><dt>BASED IN</dt><dd>France · open to remote work</dd></div>
+</dl>
+</div>
+</section>
+
+<style>
+.jobs{display:flex;flex-direction:column;gap:28px}
+.job{display:flex;flex-wrap:wrap;gap:12px 32px;border-top:1px solid var(--ink);padding-top:24px}
+.job>div{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.job .tag{color:var(--mut)}
+.job h3{margin:0;font-size:clamp(20px,2.1vw,25px);font-weight:400;line-height:1.25}
+.job ul{flex:2 1 420px;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+</style>
+<section id="experience" class="view wrap" aria-label="Experience" hidden>
+<h2 class="title">Experience</h2>
+<div class="jobs" id="jobs"></div>
+</section>
+
+<style>
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px}
+.skillgrid h3{margin:0 0 16px;font-size:13px;letter-spacing:.2em;font-weight:400;color:var(--lav)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--light);padding:9px 16px;font-size:15px}
+</style>
+<section id="skills" class="view wrap" aria-label="Skills" hidden>
+<h2 class="title">What I do</h2>
+<div class="skillgrid" id="skillgrid"></div>
+</section>
+
+<style>
+.contact{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
+.talk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+.talk h2{font-size:clamp(38px,6vw,88px)}
+.cat{width:clamp(130px,18vw,220px);height:auto;flex:none;margin-bottom:-12px}
+.links{display:flex;flex-direction:column;gap:4px;font-size:17px}
+.links a{padding:8px 0;overflow-wrap:anywhere}
+.links a:hover{color:var(--mut)}
+.links span{color:var(--mut);font-size:15px}
+</style>
+<section id="contact" class="view wrap" aria-label="Contact" hidden>
+<div class="contact">
+<div class="talk"><h2>Let's talk</h2>
+<svg class="cat" viewBox="0 0 240 280" role="img" aria-label="A black cat sitting beside the heading">
+<defs>
+<radialGradient id="fur" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#3A323C"/><stop offset=".55" stop-color="#1E1A20"/><stop offset="1" stop-color="#0E0B0F"/></radialGradient>
+<radialGradient id="eye" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#E8D76A"/><stop offset=".7" stop-color="#B9A23A"/><stop offset="1" stop-color="#6E5E1C"/></radialGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3ECEE" stop-opacity=".18"/><stop offset=".6" stop-color="#F3ECEE" stop-opacity="0"/></linearGradient>
+<clipPath id="catc"><path d="M70 262 C52 205 66 150 104 128 L146 128 C184 150 196 205 180 262 Z"/><ellipse cx="125" cy="98" rx="50" ry="43"/></clipPath>
+</defs>
+<ellipse cx="135" cy="266" rx="92" ry="9" fill="#2E2930" opacity=".22"/>
+<path d="M172 252 C232 252 238 186 206 166 C195 159 186 167 195 176 C216 194 212 236 166 240 Z" fill="url(#fur)"/>
+<path d="M70 262 C52 205 66 150 104 128 L146 128 C184 150 196 205 180 262 Z" fill="url(#fur)"/>
+<path d="M84 82 L80 26 Q84 22 90 28 L118 60 Z" fill="url(#fur)"/><path d="M166 82 L170 26 Q166 22 160 28 L132 60 Z" fill="url(#fur)"/>
+<path d="M88 70 L86 38 L108 61 Z" fill="#4A3B47"/><path d="M162 70 L164 38 L142 61 Z" fill="#4A3B47"/>
+<ellipse cx="125" cy="98" rx="50" ry="43" fill="url(#fur)"/>
+<g clip-path="url(#catc)"><rect width="240" height="280" fill="url(#sheen)"/><rect width="240" height="280" filter="url(#g)" opacity=".18" style="mix-blend-mode:screen"/></g>
+<path d="M98 150 C96 190 94 230 92 258" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M152 150 C154 190 156 230 158 258" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<ellipse cx="96" cy="259" rx="19" ry="8" fill="#1A161B"/><ellipse cx="154" cy="259" rx="19" ry="8" fill="#1A161B"/>
+<ellipse cx="106" cy="96" rx="11" ry="9" fill="url(#eye)"/><ellipse cx="144" cy="96" rx="11" ry="9" fill="url(#eye)"/>
+<ellipse cx="106" cy="96" rx="2.6" ry="7.5" fill="#080608"/><ellipse cx="144" cy="96" rx="2.6" ry="7.5" fill="#080608"/>
+<circle cx="109" cy="92" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="147" cy="92" r="2" fill="#FFFFFF" opacity=".9"/>
+<path d="M120 113 L130 113 L125 119 Z" fill="#3B2F3A"/>
+<path d="M125 119 C125 124 120 126 117 124 M125 119 C125 124 130 126 133 124" stroke="#0B090C" stroke-width="1.5" fill="none"/>
+<g stroke="#F3ECEE" stroke-opacity=".55" stroke-width=".8" fill="none"><path d="M112 117 C95 113 80 112 62 114"/><path d="M112 120 C95 120 80 122 64 127"/><path d="M138 117 C155 113 170 112 188 114"/><path d="M138 120 C155 120 170 122 186 127"/></g>
+</svg></div>
+<div class="links">
+<a href="mailto:ninokorkotadze1@gmail.com">ninokorkotadze1@gmail.com</a>
+<a href="https://linkedin.com/in/nina-korkotadze-bb3321444">linkedin.com/in/nina-korkotadze-bb3321444</a>
+<span>Based in France · open to remote work</span>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const jobs=[
+{co:'Wolt',yr:'2026',role:'Customer Success and Support Specialist',pts:['Main contact for B2B merchants and consumers.','Resolved delivery, logistics and financial escalations with courier and venue teams.','Ran follow-ups and business reviews with key partners to support renewals and upsell.','Shared account-health and NPS/CSAT trends with product and operations.']},
+{co:'Majorel',yr:'2024–2025',role:'Customer Trust and Safety Specialist',pts:['Kept international accounts safe and compliant through data review.','Tracked churn-risk signals and reported trends to stakeholders.']},
+{co:'ZARA',yr:'2021–2023',role:'Client Relations and Visual Merchandising',pts:['Built long-term client relationships through personal service.','Led onboarding and training for new hires.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div><span class="tag">${j.co} · ${j.yr}</span><h3>${j.role}</h3></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
+const groups=[
+['ACCOUNT MANAGEMENT',['B2B and B2C accounts','Churn prevention','Renewals and upsell','QBRs','NPS and account health','Customer lifecycle','KPI reporting']],
+['WORKING WITH PEOPLE',['Stakeholder management','Cross-functional work','Escalation management','Onboarding and training','Clear communication']],
+['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']]
+];
+document.getElementById('skillgrid').innerHTML=groups.map(([h,xs])=>`<div><h3>${h}</h3><ul class="chips">${xs.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const views=['home','about','experience','skills','contact'],dark=['home','skills'];
+const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+for(const id of views)document.getElementById(id).hidden=id!==v;
+document.body.classList.toggle('dark',dark.includes(v));
+for(const a of document.querySelectorAll('header nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+window.scrollTo(0,0);};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
