@@ -192,7 +192,7 @@ body.dark .job .tag{color:var(--lav)}
 <path d="M98 150 C96 190 94 230 92 258" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M152 150 C154 190 156 230 158 258" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
 <ellipse cx="96" cy="259" rx="19" ry="8" fill="#1A161B"/><ellipse cx="154" cy="259" rx="19" ry="8" fill="#1A161B"/>
 <ellipse cx="106" cy="96" rx="11" ry="9" fill="url(#eye)"/><ellipse cx="144" cy="96" rx="11" ry="9" fill="url(#eye)"/>
-<ellipse cx="106" cy="96" rx="2.6" ry="7.5" fill="#080608"/><ellipse cx="144" cy="96" rx="2.6" ry="7.5" fill="#080608"/>
+<ellipse class="pupil" cx="106" cy="96" rx="2.6" ry="7.5" fill="#080608"/><ellipse class="pupil" cx="144" cy="96" rx="2.6" ry="7.5" fill="#080608"/>
 <circle cx="109" cy="92" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="147" cy="92" r="2" fill="#FFFFFF" opacity=".9"/>
 <path d="M120 113 L130 113 L125 119 Z" fill="#3B2F3A"/>
 <path d="M125 119 C125 124 120 126 117 124 M125 119 C125 124 130 126 133 124" stroke="#0B090C" stroke-width="1.5" fill="none"/>
@@ -272,6 +272,12 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
 const word=c.parentElement;const kids=[...word.children];const i=kids.indexOf(c);
 [-1,0,1].forEach(d=>{const k=kids[i+d];if(!k||k.classList.contains('wv'))return;k.style.animationDelay=(Math.abs(d)*.07)+'s';k.classList.add('wv');k.addEventListener('animationend',()=>{k.classList.remove('wv');k.style.animationDelay=''},{once:true})})});
 })();
+</script>
+<script>
+(function(){const cat=document.querySelector('.cat');if(!cat)return;const ps=[...cat.querySelectorAll('.pupil')];
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cat.getBoundingClientRect();const k=r.width/240;
+const cx=r.left+125*k,cy=r.top+96*k;const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;const m=Math.min(3.2,d/40);
+const ux=(dx/d*m).toFixed(2),uy=(dy/d*m).toFixed(2);ps.forEach(p=>p.setAttribute('transform','translate('+ux+' '+uy+')'))});})();
 </script>
 </body>
 </html>
