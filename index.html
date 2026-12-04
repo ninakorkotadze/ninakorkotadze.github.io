@@ -109,7 +109,7 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 .facts dd{margin:4px 0 0}
 .side{flex:1 1 260px;display:flex;flex-direction:column;gap:28px}
 
-.side img{display:block;width:100%;height:auto;max-width:180px;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:3px solid var(--lav);align-self:center;filter:grayscale(.15)}
+.side img{display:block;width:100%;height:auto;max-width:220px;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:3px solid var(--lav);align-self:center;filter:grayscale(.15)}
 </style>
 <section id="about" class="view wrap" aria-label="About" hidden>
 <h2 class="title">About</h2>
@@ -211,7 +211,8 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div
 const groups=[
 ['ACCOUNT MANAGEMENT',['B2B and B2C accounts','Churn prevention','Renewals and upsell','QBRs','NPS and account health','Customer lifecycle','KPI reporting']],
 ['WORKING WITH PEOPLE',['Stakeholder management','Cross-functional work','Escalation management','Onboarding and training','Clear communication']],
-['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']]
+['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']],
+['UX / UI DESIGN',['UI/UX Pro Max']]
 ];
 document.getElementById('skillgrid').innerHTML=groups.map(([h,xs])=>`<div><h3>${h}</h3><ul class="chips">${xs.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const views=['home','about','experience','skills','contact'],dark=['home','skills'];
