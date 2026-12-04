@@ -230,5 +230,24 @@ rs=rs.filter(o=>{o.r+=1.6*dpr;const k=1-o.r/o.max;if(k<=0)return false;
 for(let i=0;i<2;i++){const rr=o.r-i*10*dpr;if(rr<=0)continue;x.beginPath();x.ellipse(o.x,o.y,rr,rr*.55,0,0,7);x.strokeStyle=`rgba(${col},${o.a*k*(i?.5:1)})`;x.lineWidth=1.4*dpr;x.stroke()}return true});
 if(rs.length)requestAnimationFrame(draw);else{x.clearRect(0,0,w,h);run=false}}})();
 </script>
+<style>
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+.ch.wv{animation:wv .55s ease-out}
+@keyframes wv{0%{transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(2px)}75%{transform:translateY(-1px)}100%{transform:none}}
+</style>
+<script>
+(()=>{if(!matchMedia('(pointer:fine)').matches)return;
+const sel='p,li,dt,dd,h1,h2,h3,.tag';
+document.querySelectorAll(sel).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(t=>{if(!t.nodeValue.trim())return;const f=document.createDocumentFragment();
+t.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){f.append(part);return}
+const word=document.createElement('span');word.className='w';for(const ch of part){const c=document.createElement('span');c.className='ch';c.textContent=ch;word.append(c)}f.append(word)});
+t.replaceWith(f)})});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.ch');if(!c)return;
+const word=c.parentElement;const kids=[...word.children];const i=kids.indexOf(c);
+[-1,0,1].forEach(d=>{const k=kids[i+d];if(!k||k.classList.contains('wv'))return;k.style.animationDelay=(Math.abs(d)*.07)+'s';k.classList.add('wv');k.addEventListener('animationend',()=>{k.classList.remove('wv');k.style.animationDelay=''},{once:true})})});
+})();
+</script>
 </body>
 </html>
