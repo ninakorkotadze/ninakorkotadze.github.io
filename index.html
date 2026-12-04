@@ -238,7 +238,7 @@ if(rs.length)requestAnimationFrame(draw);else{x.clearRect(0,0,w,h);run=false}}})
 </style>
 <script>
 (()=>{if(!matchMedia('(pointer:fine)').matches)return;
-const sel='p,li,dt,dd,h1,h2,h3,.tag';
+const sel='p,li,dt,dd,h1,h2,h3,.tag,.logo,.portrait span';
 document.querySelectorAll(sel).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
 ns.forEach(t=>{if(!t.nodeValue.trim())return;const f=document.createDocumentFragment();
 t.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){f.append(part);return}
