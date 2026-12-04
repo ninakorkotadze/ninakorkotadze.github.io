@@ -96,7 +96,7 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 .facts dt{font-size:13px;letter-spacing:.2em;color:var(--mut)}
 .facts dd{margin:4px 0 0}
 .side{flex:1 1 260px;display:flex;flex-direction:column;gap:28px}
-img,.portrait{transition:filter .4s}img:hover,.portrait:hover{filter:url(#water)}.side img:hover{filter:grayscale(.15) url(#water)}
+
 .side img{display:block;width:100%;height:auto;max-width:180px;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:50%;border:3px solid var(--lav);align-self:center;filter:grayscale(.15)}
 </style>
 <section id="about" class="view wrap" aria-label="About" hidden>
@@ -211,7 +211,6 @@ window.scrollTo(0,0);};
 addEventListener('hashchange',show);show();
 }
 </script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="water" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.02 0.035" numOctaves="2" seed="3" result="t"><animate attributeName="baseFrequency" values="0.02 0.035;0.035 0.02;0.02 0.035" dur="3s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <canvas id="ripple" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
 (()=>{if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -223,8 +222,8 @@ document.addEventListener('mouseleave',()=>dot.classList.add('off'));
 (function mv(){dx+=(tx-dx)*.25;dy+=(ty-dy)*.25;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(mv)})();let w,h,dpr,rs=[],lx=-99,ly=-99,run=false;
 const fit=()=>{dpr=devicePixelRatio||1;w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
 const add=(px,py,big)=>{rs.push({x:px*dpr,y:py*dpr,r:0,max:(big?120:55)*dpr,a:big?.6:.4});if(!run){run=true;requestAnimationFrame(draw)}};
-const TX='p,h1,h2,h3,h4,li,dt,dd,a,span,label,nav,.tag,.btn,.logo,.title,button';const isTx=t=>!!(t&&t.closest&&t.closest(TX));
-addEventListener('pointermove',e=>{if(!isTx(e.target)&&Math.hypot(e.clientX-lx,e.clientY-ly)>22){lx=e.clientX;ly=e.clientY;add(lx,ly,false)}});
+const TX='h1,h2,h3,h4,a,nav,label,.tag,.btn,.logo,.title,button';const isTx=t=>!!(t&&t.closest&&t.closest(TX));
+addEventListener('pointermove',e=>{if(!isTx(e.target)&&Math.hypot(e.clientX-lx,e.clientY-ly)>22){lx=e.clientX;ly=e.clientY;add(lx,ly,!!(e.target.closest&&e.target.closest('img,.portrait')))}});
 addEventListener('pointerdown',e=>{if(!isTx(e.target))add(e.clientX,e.clientY,true)});
 function draw(){x.clearRect(0,0,w,h);const col=document.body.classList.contains('dark')?'243,236,238':'167,168,201';
 rs=rs.filter(o=>{o.r+=1.6*dpr;const k=1-o.r/o.max;if(k<=0)return false;
