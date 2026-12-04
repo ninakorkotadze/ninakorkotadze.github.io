@@ -234,7 +234,7 @@ const st=document.createElement('style');st.textContent='html,body,a,button{curs
 const dot=document.createElement('div');dot.id='dot';dot.className='off';document.body.append(dot);
 let dx=0,dy=0,tx=0,ty=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;dot.classList.remove('off');dot.classList.toggle('big',!!e.target.closest('a,button'))});
 document.addEventListener('mouseleave',()=>dot.classList.add('off'));
-(function mv(){dx+=(tx-dx)*.07;dy+=(ty-dy)*.07;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(mv)})();let w,h,dpr,rs=[],lx=-99,ly=-99,run=false;
+(function mv(){dx+=(tx-dx)*.45;dy+=(ty-dy)*.45;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(mv)})();let w,h,dpr,rs=[],lx=-99,ly=-99,run=false;
 const fit=()=>{dpr=devicePixelRatio||1;w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
 const add=(px,py,big)=>{rs.push({x:px*dpr,y:py*dpr,r:0,max:(big?120:55)*dpr,a:big?.6:.4});if(!run){run=true;requestAnimationFrame(draw)}};
 const TX='h1,h2,h3,h4,a,nav,label,.tag,.btn,.logo,.title,button';const isTx=t=>!!(t&&t.closest&&t.closest(TX));
