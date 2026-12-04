@@ -104,6 +104,7 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 .bio .text{flex:2 1 460px;display:flex;flex-direction:column;gap:18px}
 .bio p{margin:0}
 .bio .lead{font-size:clamp(20px,2.2vw,26px);line-height:1.45}
+.bio .sp{white-space:normal}.bio .btn .sp{white-space:pre}.bio .btns{margin-top:14px}
 .facts{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--ink);padding-top:20px;margin:0}
 .facts dt{font-size:13px;letter-spacing:.2em;color:var(--mut)}
 .facts dd{margin:4px 0 0}
@@ -115,8 +116,8 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 <h2 class="title">About</h2>
 <div class="bio">
 <div class="text">
-<p class="lead">I'm a Customer Success Manager with experience across tech and retail, focused on churn prevention, renewals, upsell and account health.</p>
-<p>I keep partners close through steady follow-ups and regular business reviews, and I share what customers tell me with product and operations teams. I'm skilled in escalation management, NPS and CSAT tracking, and onboarding new team members.</p>
+<p class="lead">I'm a Customer Success Manager with experience across tech and retail. I focus on churn prevention, renewals, upsell and account health.</p>
+<p>I keep partners close through steady follow-ups and regular business reviews. I also share what customers tell me with product and operations teams. My skills include escalation management, NPS and CSAT tracking, and onboarding new team members.</p>
 <p>Before tech, I worked in retail at ZARA, where I learned how much personal service builds long-term trust.</p>
 <div class="btns"><a class="btn" href="Nina_Korkotadze_Resume.pdf" target="_blank" rel="noopener">VIEW RESUME</a></div>
 </div>
@@ -233,7 +234,7 @@ const st=document.createElement('style');st.textContent='html,body,a,button{curs
 const dot=document.createElement('div');dot.id='dot';dot.className='off';document.body.append(dot);
 let dx=0,dy=0,tx=0,ty=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;dot.classList.remove('off');dot.classList.toggle('big',!!e.target.closest('a,button'))});
 document.addEventListener('mouseleave',()=>dot.classList.add('off'));
-(function mv(){dx+=(tx-dx)*.12;dy+=(ty-dy)*.12;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(mv)})();let w,h,dpr,rs=[],lx=-99,ly=-99,run=false;
+(function mv(){dx+=(tx-dx)*.07;dy+=(ty-dy)*.07;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(mv)})();let w,h,dpr,rs=[],lx=-99,ly=-99,run=false;
 const fit=()=>{dpr=devicePixelRatio||1;w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
 const add=(px,py,big)=>{rs.push({x:px*dpr,y:py*dpr,r:0,max:(big?120:55)*dpr,a:big?.6:.4});if(!run){run=true;requestAnimationFrame(draw)}};
 const TX='h1,h2,h3,h4,a,nav,label,.tag,.btn,.logo,.title,button';const isTx=t=>!!(t&&t.closest&&t.closest(TX));
