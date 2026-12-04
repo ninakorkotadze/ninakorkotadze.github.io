@@ -238,7 +238,7 @@ document.addEventListener('mouseleave',()=>dot.classList.add('off'));
 const fit=()=>{dpr=devicePixelRatio||1;w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
 const add=(px,py,big)=>{rs.push({x:px*dpr,y:py*dpr,r:0,max:(big?120:55)*dpr,a:big?.6:.4});if(!run){run=true;requestAnimationFrame(draw)}};
 const TX='h1,h2,h3,h4,a,nav,label,.tag,.btn,.logo,.title,button';const isTx=t=>!!(t&&t.closest&&t.closest(TX));
-addEventListener('pointermove',e=>{if(!isTx(e.target)&&Math.hypot(e.clientX-lx,e.clientY-ly)>22){lx=e.clientX;ly=e.clientY;add(lx,ly,!!(e.target.closest&&e.target.closest('.portrait')))}});
+addEventListener('pointermove',e=>{if(!isTx(e.target)&&Math.hypot(e.clientX-lx,e.clientY-ly)>22){lx=e.clientX;ly=e.clientY;add(lx,ly,false)}});
 addEventListener('pointerdown',e=>{if(!isTx(e.target))add(e.clientX,e.clientY,true)});
 function draw(){x.clearRect(0,0,w,h);const col=document.body.classList.contains('dark')?'243,236,238':'167,168,201';
 rs=rs.filter(o=>{o.r+=1.6*dpr;const k=1-o.r/o.max;if(k<=0)return false;
