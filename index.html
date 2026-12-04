@@ -47,6 +47,7 @@ main{position:relative;z-index:1;flex:1;display:flex}
 .btn:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
 .title{font-size:clamp(34px,5.4vw,72px);margin-bottom:clamp(28px,4vw,48px)}
 #home.home{display:block;padding:0;max-width:none;width:100%;margin:0;gap:0}
+#home[hidden]{display:none}
 #home .portrait{position:relative;flex:none;aspect-ratio:auto;max-height:none;width:100%;height:calc(100svh - 92px);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(24px,5vw,64px) max(5vw,20px);box-sizing:border-box}
 #home .portrait span{font-size:inherit;filter:none;text-shadow:none;font-family:inherit;line-height:inherit;color:inherit}
 #home .portrait .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
@@ -124,7 +125,7 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 <dl class="facts">
 <div><dt>EDUCATION</dt><dd>B.A. in International Relations, Ilia State University</dd></div>
 <div><dt>LANGUAGES</dt><dd>Georgian, English</dd></div>
-<div><dt>BASED IN</dt><dd>France · open to remote work</dd></div>
+<div><dt>BASED IN</dt><dd>France</dd></div>
 </dl>
 </div>
 </div>
