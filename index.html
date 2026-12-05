@@ -33,6 +33,9 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--lav
 body.dark .grain{opacity:.16}
 .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#bio-photo{display:block;width:180px;height:180px;object-fit:cover;object-position:50% 30%;margin:0}
+.pola{position:relative;display:inline-block;background:#f6f3ef;padding:10px 10px 36px;border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:rotate(-3deg);margin:14px 0 14px 12px;align-self:flex-start}
+.pola::before{content:'';position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#d9d9d9);box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:2}
 </style>
 </head>
 <body class="dark">
@@ -109,8 +112,8 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 </style>
 <section id="home" class="view wrap home" aria-label="Home">
 <div class="intro">
-<button class="reveal" type="button" aria-expanded="false" aria-controls="bio-text">Click Me</button>
-<p id="bio-text" hidden>I'm a Customer Success Manager. I love building relationships and helping customers reach results that matter to them. I focus on churn prevention, renewals and account health. I also share what customers tell me with the product and operations teams.</p>
+<button class="reveal" type="button" aria-expanded="false" aria-controls="bio-text">Read</button>
+<span id="bio-photo-wrap" class="pola" hidden><img id="bio-photo" src="nina.jpg" alt="Portrait of Nina Korkotadze"></span><p id="bio-text" hidden>I'm a Customer Success Manager. I love building relationships and helping customers reach results that matter to them. I focus on churn prevention, renewals and account health. I also share what customers tell me with the product and operations teams.</p>
 <span class="tag">Customer Success Manager · Open to remote</span>
 <h1>Nina <br class="m">Korkotadze</h1>
 </div>
@@ -253,7 +256,7 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script>
-document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Click Me';});
+document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Read';document.getElementById('bio-photo-wrap').hidden=!open;});
 </script>
 <canvas id="ripple" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
