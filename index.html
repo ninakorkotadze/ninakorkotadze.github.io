@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Didact+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Didact+Gothic&family=Noto+Sans+Georgian:wght@700&display=swap">
 <style>
 /* VOICE: calm, warm, professional
    IDEA: a photocopied zine with one page per section, turned from the top menu
@@ -80,6 +80,8 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home .intro .tag{position:absolute;top:clamp(0px,0.5vh,6px);left:max(5vw,20px);margin:0}
 #home .intro{flex:1;justify-content:flex-start;padding-top:clamp(64px,12vh,120px);padding-bottom:clamp(12px,2.5vh,28px)}
 #home .intro h1{margin-top:auto}
+#home .intro p.ka-name{max-width:none;margin:.15em 0 0;font-family:'Noto Sans Georgian','Didact Gothic',sans-serif;font-weight:700;font-size:5.6vw;line-height:1;white-space:nowrap;color:var(--light);letter-spacing:-.01em}
+@media (max-width:700px){#home .intro p.ka-name{display:none}}
 #home .reveal{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;width:84px;height:84px;padding:0;margin:0 0 4px;background:none;color:var(--light);border:1.5px solid currentColor;border-radius:50%;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.08em;line-height:1.1;text-align:center}
 #home .reveal:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
 #home .intro p{max-width:min(44em,70vw);font-size:clamp(20px,2vw,28px);line-height:1.45}
@@ -123,6 +125,7 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 <span id="bio-photo-wrap" class="pola" hidden><span class="pic"><img id="bio-photo" src="nina.jpg" alt="Portrait of Nina Korkotadze"></span></span><p id="bio-text" hidden>Ready to assist with customer success. I help clients renew, grow, and win. Results are my favorite part. Open to remote roles.</p>
 <span class="tag">Customer Success Manager · Open to remote</span>
 <h1>Nina <br class="m">Korkotadze</h1>
+<p class="ka-name" lang="ka">ნინა კორკოტაძე</p>
 </div>
 </section>
 
