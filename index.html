@@ -80,7 +80,11 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home .intro .tag{position:absolute;top:clamp(0px,0.5vh,6px);left:max(5vw,20px);margin:0}
 #home .intro{flex:1;justify-content:flex-start;padding-top:clamp(64px,12vh,120px);padding-bottom:clamp(12px,2.5vh,28px)}
 #home .intro h1{margin-top:auto}
-#home .intro p.ka-name{max-width:none;margin:.15em 0 0;font-family:'Noto Sans Georgian','Didact Gothic',sans-serif;font-weight:700;font-size:5.6vw;line-height:1;white-space:nowrap;color:var(--light);letter-spacing:-.01em}
+#home .bio-row{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px}
+#home .bio-row[hidden]{display:none}
+#home .bio-row #bio-text{margin:0;flex:1 1 320px;max-width:min(30em,100%)}
+#home .intro{padding-bottom:0}
+#home .intro p.ka-name{max-width:none;margin:.15em 0 -.12em;font-family:'Syncopate',sans-serif;text-transform:uppercase;font-weight:700;font-size:4.6vw;line-height:1;white-space:nowrap;color:var(--light);letter-spacing:-.01em}
 @media (max-width:700px){#home .intro p.ka-name{display:none}}
 #home .reveal{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;width:84px;height:84px;padding:0;margin:0 0 4px;background:none;color:var(--light);border:1.5px solid currentColor;border-radius:50%;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.08em;line-height:1.1;text-align:center}
 #home .reveal:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
@@ -122,10 +126,10 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 <section id="home" class="view wrap home" aria-label="Home">
 <div class="intro">
 <button class="reveal" type="button" aria-expanded="false" aria-controls="bio-text">Read</button>
-<span id="bio-photo-wrap" class="pola" hidden><span class="pic"><img id="bio-photo" src="nina.jpg" alt="Portrait of Nina Korkotadze"></span></span><p id="bio-text" hidden>Ready to assist with customer success. I help clients renew, grow, and win. Results are my favorite part. Open to remote roles.</p>
+<div class="bio-row" id="bio-row" hidden><span id="bio-photo-wrap" class="pola" hidden><span class="pic"><img id="bio-photo" src="nina.jpg" alt="Portrait of Nina Korkotadze"></span></span><p id="bio-text" hidden>Ready to assist with customer success. I help clients renew, grow, and win. Results are my favorite part. Open to remote roles.</p></div>
 <span class="tag">Customer Success Manager · Open to remote</span>
 <h1>Nina <br class="m">Korkotadze</h1>
-<p class="ka-name" lang="ka">ნინა კორკოტაძე</p>
+<p class="ka-name" lang="en">NINA KORKOTADZE</p>
 </div>
 </section>
 
@@ -266,7 +270,7 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script>
-document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Read';document.getElementById('bio-photo-wrap').hidden=!open;});
+document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Read';document.getElementById('bio-photo-wrap').hidden=!open;document.getElementById('bio-row').hidden=!open;});
 </script>
 <canvas id="ripple" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
