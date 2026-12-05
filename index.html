@@ -49,12 +49,20 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home.home{display:block;padding:0;max-width:none;width:100%;margin:0;gap:0}
 #home[hidden]{display:none}
 #home .portrait{position:relative;flex:none;aspect-ratio:auto;max-height:none;width:100%;height:calc(100svh - 92px);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(24px,5vw,64px) max(5vw,20px);box-sizing:border-box}
+#home .portrait svg{display:none}
 #home .portrait span{font-size:inherit;filter:none;text-shadow:none;font-family:inherit;line-height:inherit;color:inherit}
 #home .portrait .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);margin-bottom:18px}
 #home .intro h1{font-size:7vw;white-space:nowrap;margin:0 0 8px;color:var(--light);line-height:1}
 #home .intro h1 br.m{display:none}
 #home .intro{padding:clamp(40px,7vh,80px) max(5vw,20px) 24px;max-width:none;margin:0;width:100%;box-sizing:border-box}
-#home .intro p{max-width:30em}
+#home.home{height:calc(100svh - 92px);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
+#home.home{position:relative}
+#home .intro .tag{position:absolute;top:clamp(16px,3vh,32px);left:max(5vw,20px);margin:0}
+#home .intro{flex:1;justify-content:flex-start;padding-top:clamp(64px,12vh,120px);padding-bottom:clamp(12px,2.5vh,28px)}
+#home .intro h1{margin-top:auto}
+#home .reveal{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;width:84px;height:84px;padding:0;margin:0 0 4px;background:none;color:var(--light);border:1.5px solid currentColor;border-radius:50%;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.08em;line-height:1.1;text-align:center}
+#home .reveal:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
+#home .intro p{max-width:min(44em,70vw);font-size:clamp(20px,2vw,28px);line-height:1.45}
 @media (max-width:700px){#home .portrait{height:calc(100svh - 92px);min-height:560px;justify-content:flex-end;padding:28px 20px}#home .intro h1{font-size:8.6vw;white-space:normal}#home .intro h1 br.m{display:inline}#home .portrait .tag{margin:0}#home .intro{padding:40px 20px 24px}}
 </style>
 <header class="wrap">
@@ -90,12 +98,11 @@ header nav a{font-size:11px;letter-spacing:.12em;padding:8px 0}
 }
 </style>
 <section id="home" class="view wrap home" aria-label="Home">
-<div class="portrait" role="img" aria-label="Portrait panel with Nina's initials"><svg aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg><span class="tag">Customer Success Manager · Open to remote</span>
-</div>
 <div class="intro">
+<button class="reveal" type="button" aria-expanded="false" aria-controls="bio-text">Click Me</button>
+<p id="bio-text" hidden>I work as a Customer Success Manager. I love building relationships with customers and helping them reach results that truly matter to them. I focus on churn prevention, renewals and account health. I also bring what customers tell me to the product and operations teams.</p>
+<span class="tag">Customer Success Manager · Open to remote</span>
 <h1>Nina <br class="m">Korkotadze</h1>
-<p>I work as a Customer Success Manager. I love building relationships with customers and helping them reach results that truly matter to them.</p>
-<div class="btns"><a class="btn solid" href="#about">ABOUT ME</a><a class="btn" href="#contact">CONTACT</a></div>
 </div>
 </section>
 
@@ -234,6 +241,9 @@ for(const a of document.querySelectorAll('header nav a'))a.hash==='#'+v?a.setAtt
 window.scrollTo(0,0);};
 addEventListener('hashchange',show);show();
 }
+</script>
+<script>
+document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Click Me';});
 </script>
 <canvas id="ripple" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <script>
