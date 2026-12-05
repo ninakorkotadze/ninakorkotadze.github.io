@@ -75,7 +75,7 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home .intro h1 br.m{display:none}
 #home .intro{padding:clamp(40px,7vh,80px) max(5vw,20px) 24px;max-width:none;margin:0;width:100%;box-sizing:border-box}
 #home.home{height:calc(100svh - 92px);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
-#home.home{position:relative}
+#home.home{position:relative;container-type:inline-size}
 #home.home[hidden]{display:none}
 #home .intro .tag{position:absolute;top:clamp(0px,0.5vh,6px);left:max(5vw,20px);margin:0}
 #home .intro{flex:1;justify-content:flex-start;padding-top:clamp(64px,12vh,120px);padding-bottom:clamp(12px,2.5vh,28px)}
@@ -84,7 +84,7 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home .bio-row[hidden]{display:none}
 #home .bio-row #bio-text{margin:0;flex:1 1 320px;max-width:min(30em,100%)}
 #home .intro{padding-bottom:0}
-#home .intro p.ka-name{max-width:none;margin:auto calc(-1 * max(5vw,20px)) -.12em calc(-1 * max(5vw,20px));font-family:'Syncopate',sans-serif;text-transform:uppercase;font-weight:700;font-size:8.02vw;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--light);letter-spacing:-.04em;word-spacing:.08em}
+#home .intro p.ka-name{max-width:none;margin:auto calc(-1 * max(5vw,20px)) 0 calc(-1 * max(5vw,20px));overflow:hidden;padding-top:.06em;font-family:'Syncopate',sans-serif;text-transform:uppercase;font-weight:700;font-size:7.85cqw;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--light);letter-spacing:-.04em;word-spacing:.08em}
 #home .intro p.ka-name .sp{white-space:pre}
 @media (max-width:700px){#home .intro p.ka-name{display:none}}
 @media (min-width:701px){#home .intro h1{display:none}}
