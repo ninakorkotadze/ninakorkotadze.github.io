@@ -41,7 +41,7 @@ body.dark .grain{opacity:.16}
 @media (max-width:700px){#home .reveal{margin-top:72px}#home .intro h1{position:relative;top:64px}#bio-photo-wrap .pic{width:140px;height:140px}}
 .pola[hidden]{display:none}
 @media (max-width:700px){#home .intro .tag{position:static;margin:0 0 16px;display:block}}
-@media (max-width:700px){#home .intro > .reveal, #home .intro > #bio-photo-wrap, #home .intro > #bio-text{position:relative;top:56px}}
+@media (max-width:700px){#home .intro > #bio-photo-wrap, #home .intro > #bio-text{position:relative;top:56px}}
 @media (max-width:700px){#home .intro h1{font-size:6.6vw}}
 </style>
 </head>
@@ -86,7 +86,7 @@ main{position:relative;z-index:1;flex:1;display:flex}
 #home .intro{padding-bottom:0}
 #home .intro p.ka-name{max-width:none;margin:auto calc(-1 * max(5vw,20px)) 0 calc(-1 * max(5vw,20px));overflow:hidden;padding-top:.06em;font-family:'Syncopate',sans-serif;text-transform:uppercase;font-weight:700;font-size:7.85cqw;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--light);letter-spacing:-.04em;word-spacing:.08em}
 #home .intro p.ka-name .sp{white-space:pre}
-@media (max-width:700px){#home .intro p.ka-name{display:none}}
+@media (max-width:700px){#home .intro{min-height:calc(100svh - 130px)}#home .intro p.ka-name{margin-top:auto;margin-bottom:-8px}#home .intro h1{display:none}}
 @media (min-width:701px){#home .intro h1{display:none}}
 #home .reveal{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;width:84px;height:84px;padding:0;margin:0 0 4px;background:none;color:var(--light);border:1.5px solid currentColor;border-radius:50%;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.08em;line-height:1.1;text-align:center}
 #home .reveal:hover{background:var(--lav);border-color:var(--lav);color:var(--ink)}
