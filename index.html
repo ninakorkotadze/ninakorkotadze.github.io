@@ -251,8 +251,7 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div
 const groups=[
 ['ACCOUNT MANAGEMENT',['B2B and B2C accounts','Churn prevention','Renewals and upsell','QBRs','NPS and account health','Customer lifecycle','KPI reporting']],
 ['WORKING WITH PEOPLE',['Stakeholder management','Cross-functional work','Escalation management','Onboarding and training','Clear communication']],
-['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']],
-['UX / UI DESIGN',['UI/UX Pro Max']]
+['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']]
 ];
 document.getElementById('skillgrid').innerHTML=groups.map(([h,xs])=>`<div><h3>${h}</h3><ul class="chips">${xs.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const views=['home','about','experience','skills','contact'],dark=['home','experience','skills'];
