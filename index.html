@@ -229,7 +229,7 @@ body.dark .job .tag{color:var(--lav)}
 </svg></div>
 <div class="info">
 <div class="ico">
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=ninokorkotadze1%40gmail.com" target="_blank" rel="noopener" aria-label="Email Nina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+<a id="mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=ninokorkotadze1%40gmail.com" target="_blank" rel="noopener" aria-label="Email Nina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
 <a href="https://linkedin.com/in/nina-korkotadze-bb3321444" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.2" fill="currentColor"/><rect x="2.5" y="9" width="4" height="12" fill="currentColor"/><path d="M9.5 9h3.8v1.7c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z" fill="currentColor"/></svg></a>
 </div>
 <div class="links">
@@ -251,8 +251,7 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div
 const groups=[
 ['ACCOUNT MANAGEMENT',['B2B and B2C accounts','Churn prevention','Renewals and upsell','QBRs','NPS and account health','Customer lifecycle','KPI reporting']],
 ['WORKING WITH PEOPLE',['Stakeholder management','Cross-functional work','Escalation management','Onboarding and training','Clear communication']],
-['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']],
-['UX / UI DESIGN',['UI/UX Pro Max']]
+['TOOLS',['HubSpot','Excel','Asana','Ticketing and CRM systems']]
 ];
 document.getElementById('skillgrid').innerHTML=groups.map(([h,xs])=>`<div><h3>${h}</h3><ul class="chips">${xs.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const views=['home','about','experience','skills','contact'],dark=['home','experience','skills'];
@@ -265,6 +264,7 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script>
+{const m=document.getElementById('mail');if(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){m.href='mailto:ninokorkotadze1@gmail.com';m.removeAttribute('target');}}
 document.querySelector('#home .reveal').addEventListener('click',e=>{const t=document.getElementById('bio-text');const open=t.hidden;t.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));e.currentTarget.textContent=open?'Hide':'Read';document.getElementById('bio-photo-wrap').hidden=!open;document.getElementById('bio-row').hidden=!open;});
 </script>
 <canvas id="ripple" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
